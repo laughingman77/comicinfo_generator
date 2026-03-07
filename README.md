@@ -4,20 +4,7 @@ A Bash script that reads JSON metadata from comic archive comments (as written b
 
 Applications that read [ComicInfo.xml](https://anansi-project.github.io/docs/comicinfo/intro):
 
-* [ComicRack](https://comicrack.cyolito.com/)
-* [CDisplayEx](https://www.cdisplayex.com/)
-* [YACReader](https://www.yacreader.com/)
-* [ComicTagger](https://github.com/comictagger/comictagger)
-* [Calibre (with ComicBook plugin or metadata import)](https://calibre-ebook.com/)
-* [Komga](https://komga.org/)
-* [Kavita](https://www.kavitareader.com/)
-* [Ubooquity](https://vaemendis.net/ubooquity/)
-* [Mylar3](https://github.com/mylar3/mylar3)
-* [Perfect Viewer (Android)](https://play.google.com/store/apps/details?id=jp.ne.nekoeye.perfectviewer)
-* [Tachiyomi](https://tachiyomi.org/)
-* [ComicGlass](https://www.reimagineer.co.jp/)
-* [SumatraPDF](https://www.sumatrapdfreader.org/free-pdf-reader.html)
-* [Comic Seer](https://comicseer.org/)
+[ComicRack](https://github.com/maforget/ComicRackCE) [CDisplayEx](https://www.cdisplayex.com/) [YACReader](https://www.yacreader.com/) [ComicTagger](https://github.com/comictagger/comictagger) [Calibre (with ComicBook plugin or metadata import)](https://calibre-ebook.com/) [Komga](https://komga.org/) [Kavita](https://www.kavitareader.com/) [Ubooquity](https://vaemendis.net/ubooquity/) [Mylar3](https://github.com/mylar3/mylar3) [Perfect Viewer (Android)](https://play.google.com/store/apps/details?id=jp.ne.nekoeye.perfectviewer) [SumatraPDF](https://www.sumatrapdfreader.org/free-pdf-reader.html) [Comic Seer](https://github.com/xylamic/comicseer-desktop)
 
 ## What it does
 
