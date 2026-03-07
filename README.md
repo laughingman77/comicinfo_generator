@@ -2,6 +2,23 @@
 
 A Bash script that reads JSON metadata from comic archive comments (as written by [ComicTagger](https://github.com/comictagger/comictagger)), generates a [ComicInfo.xml](https://anansi-project.github.io/docs/comicinfo/intro) file validated against the v2.0 XSD schema, and repackages the archive.
 
+Applications that read [ComicInfo.xml](https://anansi-project.github.io/docs/comicinfo/intro):
+
+* [ComicRack](https://comicrack.cyolito.com/)
+* [CDisplayEx](https://www.cdisplayex.com/)
+* [YACReader](https://www.yacreader.com/)
+* [ComicTagger](https://github.com/comictagger/comictagger)
+* [Calibre (with ComicBook plugin or metadata import)](https://calibre-ebook.com/)
+* [Komga](https://komga.org/)
+* [Kavita](https://www.kavitareader.com/)
+* [Ubooquity](https://vaemendis.net/ubooquity/)
+* [Mylar3](https://github.com/mylar3/mylar3)
+* [Perfect Viewer (Android)](https://play.google.com/store/apps/details?id=jp.ne.nekoeye.perfectviewer)
+* [Tachiyomi](https://tachiyomi.org/)
+* [ComicGlass](https://www.reimagineer.co.jp/)
+* [SumatraPDF](https://www.sumatrapdfreader.org/free-pdf-reader.html)
+* [Comic Seer](https://comicseer.org/)
+
 ## What it does
 
 1. Reads the embedded comment from a CBZ or CBR archive.

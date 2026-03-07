@@ -250,13 +250,9 @@ build_comicinfo() {
 <ComicInfo xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">
 $_xml
 </ComicInfo>"
-  err "_json: $_json"
-  err "_xml: $_xml"
 	echo "$_xml"
 }
-
-
-
+ 
 # Extract the embedded comment from a ZIP/RAR archive.
 # Supports CBZ/ZIP (via unzip or python3) and CBR/RAR (via unrar or rar).
 # @param string $1 Archive filepath.
