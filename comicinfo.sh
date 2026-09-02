@@ -492,6 +492,14 @@ process_archive() {
   err "Processing: $_archive"
 	local _ext=$(get_filepath_extension "$_archive")
 
+  # Capture original ownership/permissions so the rewritten archive can
+  # keep matching them (mktemp + mv would otherwise leave it owned by
+  # the invoking user with the local umask's mode).
+  local _orig_uid _orig_gid _orig_mode
+  _orig_uid="$(stat -c '%u' "$_archive" 2>/dev/null || true)"
+  _orig_gid="$(stat -c '%g' "$_archive" 2>/dev/null || true)"
+  _orig_mode="$(stat -c '%a' "$_archive" 2>/dev/null || true)"
+
   # Resolve "same" to the input archive's format
   if [ "$_out_format" = "same" ]; then
     case "$_ext" in
@@ -563,6 +571,19 @@ process_archive() {
 
 	if [ -f "$_out_file" ]; then
 		printf '%s\n' "Wrote: $_out_file"
+
+		# Restore original ownership/permissions on a best-effort basis.
+		# A full chown only succeeds when run as root; otherwise fall
+		# back to chgrp (works if we're a member of the original group)
+		# so the file at least keeps the library's expected mode/group.
+		if [ -n "$_orig_mode" ]; then
+			if [ -n "$_orig_uid" ] && [ -n "$_orig_gid" ]; then
+				chown -- "$_orig_uid:$_orig_gid" "$_out_file" 2>/dev/null \
+					|| chgrp -- "$_orig_gid" "$_out_file" 2>/dev/null || true
+			fi
+			chmod -- "$_orig_mode" "$_out_file" 2>/dev/null || true
+		fi
+
 		# Delete original if the output has a different name
 		if [ "$_archive" != "$_out_file" ] && [ -f "$_archive" ]; then
 			rm -f -- "$_archive"
